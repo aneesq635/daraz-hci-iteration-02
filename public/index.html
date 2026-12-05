@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Daraz Redesign</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="desktop-stage">
+    <div class="app-shell">
+      <header id="app-header" class="app-header"></header>
+
+      <main id="main-content" class="app-main" tabindex="-1"></main>
+
+      <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+      <div id="aria-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+      <nav id="bottom-nav" class="bottom-nav" aria-label="Primary">
+        <button type="button" class="nav-tab" data-nav="home">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="categories">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Categories</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="deals">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1.5"/></svg>
+          <span>Deals</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="cart">
+          <span class="nav-icon-wrap">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg>
+            <span id="nav-cart-badge" class="nav-badge" hidden>0</span>
+          </span>
+          <span>Cart</span>
+        </button>
+        <button type="button" class="nav-tab" data-nav="account">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"/></svg>
+          <span>Account</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Dialog 1: Edit or Select Delivery Address -->
+  <dialog id="edit-address-dialog" closedby="any" aria-labelledby="address-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="address-dialog-title" class="dialog-title">Delivery Address</h1>
+        <button type="button" class="icon-btn" data-close-dialog="edit-address-dialog" aria-label="Close delivery address dialog">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div id="saved-addresses-picker" class="saved-addresses-picker"></div>
+        <form id="address-form" novalidate>
+          <input type="hidden" id="addr-id" name="addressId" value="">
+          <div class="field">
+            <label for="addr-label">Address label</label>
+            <span id="addr-label-hint" class="hint">Example: Home, Hostel, Campus</span>
+            <input type="text" id="addr-label" name="label" required minlength="2" maxlength="30" aria-describedby="addr-label-hint" data-error="addr-label-error" placeholder="Home" autofocus>
+            <div id="addr-label-error" class="error-msg"><span role="img" aria-label="Error">✕</span> Enter a short label such as Home or Hostel.</div>
+          </div>
+          <div class="field">
+            <label for="addr-name">Recipient name</label>
+            <input type="text" id="addr-name" name="recipientName" required minlength="2" autocomplete="name" data-error="addr-name-error">
+            <div id="addr-name-error" class="error-msg"><span role="img" aria-label="Error">✕</span> Recipient name must be at least 2 characters.</div>
+          </div>
+          <div class="field">
+            <label for="addr-street">Street / Room &amp; Building</label>
+            <span id="addr-street-hint" class="hint">Include house, street, or hostel room number</span>
+            <input type="text" id="addr-street" name="street" required minlength="8" autocomplete="street-address" aria-describedby="addr-street-hint" data-error="addr-street-error">
+            <div id="addr-street-error" class="error-msg"><span role="img" aria-label="Error">✕</span> Enter a complete street or hostel address (at least 8 characters).</div>
+          </div>
+          <div class="field">
+            <label for="addr-city">City</label>
+            <input type="text" id="addr-city" name="city" required minlength="2" autocomplete="address-level2" data-error="addr-city-error">
+            <div id="addr-city-error" class="error-msg"><span role="img" aria-label="Error">✕</span> Enter your delivery city.</div>
+          </div>
+          <div class="field">
+            <label for="addr-phone">Mobile number</label>
+            <span id="addr-phone-hint" class="hint">Format: 03XX-XXXXXXX (11 digits)</span>
+            <input type="tel" id="addr-phone" name="phone" required inputmode="tel" autocomplete="tel" pattern="03\d{2}-?\d{7}" data-validate="pk-phone" aria-describedby="addr-phone-hint" data-error="addr-phone-error">
+            <div id="addr-phone-error" class="error-msg"><span role="img" aria-label="Error">✕</span> Enter a valid Pakistani mobile number (e.g., 0301-4567890).</div>
+          </div>
+          <label class="checkbox-row" for="addr-default">
+            <input type="checkbox" id="addr-default" name="isDefault">
+            <span>Use as my default delivery address</span>
+          </label>
+          <p id="address-form-server-error" class="server-error" hidden></p>
+          <div class="dialog-actions">
+            <button type="button" class="btn btn-secondary" data-close-dialog="edit-address-dialog">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="save-address-btn">Save &amp; Use Address</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 2: Edit Item Options (Color, Size, Quantity) -->
+  <dialog id="edit-item-dialog" closedby="any" aria-labelledby="item-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="item-dialog-title" class="dialog-title">Edit Item Details</h1>
+        <button type="button" class="icon-btn" data-close-dialog="edit-item-dialog" aria-label="Close item edit dialog">✕</button>
+      </div>
+      <form id="edit-item-form" class="dialog-body" novalidate>
+        <p id="edit-item-name" class="dialog-subtitle"></p>
+        <div class="field">
+          <label for="edit-item-color">Colour</label>
+          <select id="edit-item-color" name="color" required></select>
+        </div>
+        <div class="field">
+          <label for="edit-item-size">Size / Variant</label>
+          <select id="edit-item-size" name="size" required></select>
+        </div>
+        <div class="field">
+          <label for="edit-item-qty">Quantity</label>
+          <div class="qty-stepper-lg">
+            <button type="button" class="btn btn-secondary qty-dec" id="dialog-qty-dec" aria-label="Decrease quantity">-</button>
+            <input type="number" id="edit-item-qty" name="qty" min="1" max="20" required class="qty-input">
+            <button type="button" class="btn btn-secondary qty-inc" id="dialog-qty-inc" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" data-close-dialog="edit-item-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Item</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Dialog 3: Change Payment Method -->
+  <dialog id="payment-dialog" closedby="any" aria-labelledby="payment-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="payment-dialog-title" class="dialog-title">Select Payment Method</h1>
+        <button type="button" class="icon-btn" data-close-dialog="payment-dialog" aria-label="Close payment method dialog">✕</button>
+      </div>
+      <form id="payment-form" class="dialog-body">
+        <fieldset class="radio-card-group">
+          <legend class="visually-hidden">Available payment methods</legend>
+          <label class="radio-card">
+            <input type="radio" name="paymentMethod" value="Cash on Delivery">
+            <span>
+              <strong>Cash on Delivery</strong>
+              <small>Pay in cash when your parcel arrives</small>
+            </span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="paymentMethod" value="JazzCash / EasyPaisa">
+            <span>
+              <strong>JazzCash / EasyPaisa</strong>
+              <small>Instant mobile wallet confirmation</small>
+            </span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="paymentMethod" value="Debit / Credit Card">
+            <span>
+              <strong>Debit / Credit Card</strong>
+              <small>Visa or Mastercard secure checkout</small>
+            </span>
+          </label>
+        </fieldset>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" data-close-dialog="payment-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Method</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Dialog 4: Confirm Order Cancellation (Error Prevention) -->
+  <dialog id="cancel-order-dialog" closedby="any" aria-labelledby="cancel-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="cancel-dialog-title" class="dialog-title">Cancel this order?</h1>
+        <button type="button" class="icon-btn" data-close-dialog="cancel-order-dialog" aria-label="Close cancel confirmation">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p id="cancel-dialog-desc" class="dialog-text">
+          You are still within the 30-minute safety cancellation window. Cancelling will stop dispatch immediately.
+        </p>
+        <p id="cancel-dialog-error" class="server-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" data-close-dialog="cancel-order-dialog" autofocus>Keep Order</button>
+          <button type="button" class="btn btn-danger" id="confirm-cancel-order-btn">Yes, Cancel Order</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
